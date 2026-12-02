@@ -24,17 +24,19 @@ toolbarMode = "viewer"
 magicEnabled = false
 
 [theme]
-font = "sans-serif"
+# 英数字は欧文の書体（桁がそろう）、日本語は Windows の読みやすいゴシック
+font = "'Segoe UI', 'Yu Gothic UI', 'Hiragino Sans', 'Meiryo', sans-serif"
 baseRadius = "medium"
 
+# 強い色は 1 つ：段ボールの茶色（雑貨店の在庫の世界から）。主なボタン・選んでいるメニューだけに出る
 [theme.light]
-primaryColor = "#1f6feb"
+primaryColor = "#9a5a1e"
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f3f6fa"
 textColor = "#1f2533"
 
 [theme.dark]
-primaryColor = "#4c8dff"
+primaryColor = "#d39257"
 backgroundColor = "#0e1117"
 secondaryBackgroundColor = "#1a1f2b"
 textColor = "#e6e8ee"

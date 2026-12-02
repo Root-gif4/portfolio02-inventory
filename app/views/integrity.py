@@ -7,7 +7,7 @@ from inventory import integrity
 
 page_header("整合性チェック", "記録におかしなところがないかを 8 つの観点で確かめます。データは変更しません。")
 
-if st.button("チェックする", type="primary", icon=":material/fact_check:") or "integrity" in st.session_state:
+if st.button("チェックする", type="primary") or "integrity" in st.session_state:
     with db() as s:
         results = integrity.run_checks(s)
     st.session_state["integrity"] = True
