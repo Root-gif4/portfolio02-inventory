@@ -49,8 +49,8 @@ def test_empty_then_seed(at):
     seeded(at)
     assert any("見本データを入れました" in s.value for s in at.success)
     labels = [m.label for m in at.metric]
-    assert labels[:4] == ["商品数", "在庫金額", "在庫切れ", "要発注"]
-    assert at.metric[0].value == "12"
+    assert labels[:4] == ["在庫切れ", "要発注", "商品数", "在庫金額"]  # 今日の作業に関わる数を先に
+    assert at.metric[2].value == "12"  # 商品数（3 番目）
 
 
 # IT-02 すべてのページがエラーなく開く

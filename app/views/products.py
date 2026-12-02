@@ -14,7 +14,7 @@ with db() as s:
 
 if not cats:
     st.info("使用中のカテゴリがありません。先に「カテゴリ」で登録してください。", icon=":material/info:")
-    st.page_link("views/categories.py", label="カテゴリを登録する", icon=":material/arrow_forward:")
+    st.page_link("views/categories.py", label="カテゴリを登録する")
     st.stop()
 
 
@@ -40,7 +40,7 @@ def product_form(prefix: str, p=None) -> ProductInput | None:
                         reorder_point=int(reorder), note=note)
 
 
-tab_list, tab_add, tab_edit = st.tabs([":material/list: 一覧", ":material/add: 追加する", ":material/edit: 変更・使用停止"])
+tab_list, tab_add, tab_edit = st.tabs(["一覧", "追加する", "変更・使用停止"])
 
 with tab_list:
     show_inactive = st.toggle("使用停止の商品も表示する", value=True)
@@ -54,7 +54,7 @@ with tab_list:
 with tab_add:
     with st.form("add_product", clear_on_submit=False, border=True):
         data = product_form("add")
-        if st.form_submit_button("この内容で追加する", type="primary", icon=":material/add:"):
+        if st.form_submit_button("この内容で追加する", type="primary"):
             run_action(lambda s: service.create_product(s, data), lambda p: f"商品「{p.name}」（{p.code}）を追加しました")
 
 with tab_edit:
@@ -70,14 +70,14 @@ with tab_edit:
             p = next(x for x in products if x.id == pid)
             with st.form(f"edit_{pid}", border=True):
                 data = product_form(f"edit{pid}", p)
-                if st.form_submit_button("変更を保存する", type="primary", icon=":material/save:"):
+                if st.form_submit_button("変更を保存する", type="primary"):
                     run_action(lambda s: service.update_product(s, pid, data), lambda x: f"「{x.name}」を変更しました")
             with st.container(border=True):
                 if p.active:
                     st.markdown("**使用停止にする**　在庫が 0 のときだけできます。停止中は入出庫を登録できません。")
-                    if st.button("使用停止にする", icon=":material/block:"):
+                    if st.button("使用停止にする"):
                         run_action(lambda s: service.set_product_active(s, pid, False), f"「{p.name}」を使用停止にしました")
                 else:
                     st.markdown("**使用を再開する**")
-                    if st.button("使用を再開する", icon=":material/replay:"):
+                    if st.button("使用を再開する"):
                         run_action(lambda s: service.set_product_active(s, pid, True), f"「{p.name}」の使用を再開しました")

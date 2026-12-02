@@ -47,11 +47,11 @@ st.dataframe(view, hide_index=True, width="stretch", height=min(38 + 35 * max(le
 if len(df) >= f.limit:
     st.warning(f"件数が多いため、新しい順に {f.limit:,} 件だけ表示しています。期間を狭めてください。")
 st.download_button("表示している取引を CSV で保存", csvio.export_transactions(df),
-                   file_name=f"取引履歴_{date.today():%Y%m%d}.csv", mime="text/csv", icon=":material/download:")
+                   file_name=f"取引履歴_{date.today():%Y%m%d}.csv", mime="text/csv")
 
 # ---- 取消
 st.divider()
-st.subheader(":material/undo: 取引を取り消す")
+st.subheader("取引を取り消す")
 st.caption("取り消すと、同じ日付で増減が逆の「取消」の取引が追加され、在庫が元に戻ります。1 つの取引は 1 回だけ取り消せます。")
 candidates = df[df["状態"] == ""]
 if candidates.empty:
@@ -65,6 +65,6 @@ else:
                               placeholder="No. か商品名を入力して探せます")
         reason = st.text_input("取消の理由", max_chars=500, placeholder="例：数量の入力ミス")
         sure = st.checkbox("この取引を取り消します（取り消した記録も残ります）", disabled=target is None, key="rev_sure")
-        if st.button("取り消す", type="primary", icon=":material/undo:", disabled=not (target and sure)):
+        if st.button("取り消す", type="primary", disabled=not (target and sure)):
             run_action(lambda s: service.reverse_transaction(s, target, reason),
                        lambda t: f"No.{target} を取り消しました（取消の取引 No.{t.id}）")

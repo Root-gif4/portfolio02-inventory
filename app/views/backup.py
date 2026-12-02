@@ -15,7 +15,7 @@ backup_dir = home / "backups"
 
 with st.container(border=True):
     st.markdown(f"保存先：`{backup_dir}`（新しいものから {backup.KEEP} 個まで残します）")
-    if st.button("今すぐバックアップする", type="primary", icon=":material/backup:"):
+    if st.button("今すぐバックアップする", type="primary"):
         try:
             path = backup.create_backup(home / DB_FILENAME, backup_dir)
             st.success(f"バックアップを作りました：{path.name}", icon=":material/check_circle:")
@@ -31,7 +31,7 @@ if not files:
     st.caption("まだありません。")
 for p in files[:10]:
     c1, c2, c3 = st.columns([4, 2, 2])
-    c1.write(f":material/database: {p.name}")
+    c1.write(p.name)
     c2.write(f"{datetime.fromtimestamp(p.stat().st_mtime):%Y-%m-%d %H:%M}・{p.stat().st_size / 1024:,.0f} KB")
     c3.download_button("ダウンロード", p.read_bytes(), file_name=p.name, mime="application/octet-stream", key=f"dl_{p.name}")
 

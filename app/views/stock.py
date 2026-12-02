@@ -50,5 +50,4 @@ st.dataframe(view, hide_index=True, width="stretch", height=min(38 + 35 * max(le
 st.caption("状態：🔴 在庫切れ＝0 以下／🟡 要発注＝発注点以下／🟢 適正。発注点は「商品」で変えられます。")
 
 data = csvio.to_csv_bytes(view.rename(columns={"状態表示": "状態"}).assign(基準日=as_of.isoformat()))
-st.download_button("表示している在庫一覧を CSV で保存", data, file_name=f"在庫一覧_{as_of:%Y%m%d}.csv", mime="text/csv",
-                   icon=":material/download:")
+st.download_button("表示している在庫一覧を CSV で保存", data, file_name=f"在庫一覧_{as_of:%Y%m%d}.csv", mime="text/csv")

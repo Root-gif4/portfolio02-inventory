@@ -20,6 +20,14 @@ st.set_page_config(page_title="在庫管理システム", page_icon=":material/i
 
 st.logo(str(Path(__file__).resolve().parent / "logo.svg"), size="large")
 
+# 日本語を読みやすくする（Streamlit の設定では変えられない所だけ）：
+# 本文の行間 1.8・字間 0.04em、見出しの行間 1.4、見出しと短い説明は文節の途中で折り返さない
+st.html("""<style>
+.stMarkdown p, .stMarkdown li, .stCaption p, [data-testid="stCaptionContainer"] { line-height: 1.8; letter-spacing: .04em; }
+h1, h2, h3, h4, h5 { line-height: 1.4 !important; word-break: auto-phrase; }
+[data-testid="stCaptionContainer"], .stAlert p { word-break: auto-phrase; text-wrap: pretty; }
+</style>""")
+
 VIEWS = Path(__file__).resolve().parent / "views"
 pages = {
     "ホーム": [

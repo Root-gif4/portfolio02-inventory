@@ -21,8 +21,9 @@ from inventory.errors import InventoryError  # noqa: E402
 from inventory.models import KIND_LABELS  # noqa: E402
 from inventory.service import STATUS_INACTIVE, STATUS_LOW, STATUS_OK, STATUS_OUT  # noqa: E402
 
-STATUS_ICON = {STATUS_OUT: "🔴 在庫切れ", STATUS_LOW: "🟡 要発注", STATUS_OK: "🟢 適正", STATUS_INACTIVE: "⚪ 使用停止"}
-KIND_ICON = {"入庫": "⬇️ 入庫", "出庫": "⬆️ 出庫", "棚卸調整": "📋 棚卸調整"}
+# 状態・種類の表示名（絵文字で飾らず、文字で読ませる）
+STATUS_ICON = {STATUS_OUT: "在庫切れ", STATUS_LOW: "要発注", STATUS_OK: "適正", STATUS_INACTIVE: "使用停止"}
+KIND_ICON = {"入庫": "入庫", "出庫": "出庫", "棚卸調整": "棚卸調整"}
 
 
 @st.cache_resource

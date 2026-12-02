@@ -21,7 +21,7 @@ with db() as s:
 
 if not products:
     st.info("使用中の商品がありません。先に「商品」で登録してください。", icon=":material/info:")
-    st.page_link("views/products.py", label="商品を登録する", icon=":material/arrow_forward:")
+    st.page_link("views/products.py", label="商品を登録する")
     st.stop()
 
 labels = {p.id: product_label(p, int(stock.loc[p.id, "在庫数"])) for p in products}
@@ -63,9 +63,8 @@ with left, st.container(border=True):
         delta = {"入庫": int(qty), "出庫": -int(qty)}.get(mode, int(qty) - now_at_date)
         preview = {"now": now, "now_at_date": now_at_date, "delta": delta, "after": now + delta}
     blocked = preview is None or preview["after"] < 0 or (mode == "棚卸調整" and preview["delta"] == 0)
-    submitted = st.button(f"{mode}を登録する", type="primary", icon=":material/check:", width="stretch",
-                          disabled=blocked)
 
+# 右に「登録すると」の確認と、確定のボタン（入力 → 確認 → 登録の順に目が動くように）
 with right:
     st.markdown("##### 登録すると")
     if preview is None:
@@ -85,6 +84,7 @@ with right:
                 st.error("在庫がマイナスになるため登録できません。数量を見直してください。", icon=":material/block:")
             elif mode == "棚卸調整" and delta == 0:
                 st.caption("記録と同じ数なので、調整は要りません。")
+    submitted = st.button(f"{mode}を登録する", type="primary", width="stretch", disabled=blocked)
 if submitted and pid is not None:
     def action(s):
         if mode == "入庫":

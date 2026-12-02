@@ -39,7 +39,7 @@ long = df.melt(id_vars="月", value_vars=["入庫数", "出庫数"], var_name="�
 bars = (alt.Chart(long).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
         .encode(x=alt.X("月:N", title=None, axis=alt.Axis(labelAngle=0)), xOffset="区分:N",
                 y=alt.Y("数量:Q", title="数量", axis=alt.Axis(format=",.0f")),
-                color=alt.Color("区分:N", scale=alt.Scale(domain=["入庫数", "出庫数"], range=["#2e9e6b", "#e8833a"]),
+                color=alt.Color("区分:N", scale=alt.Scale(domain=["入庫数", "出庫数"], range=["#5d6b7e", "#aab3c0"]),
                                 legend=alt.Legend(orient="top", title=None)),
                 tooltip=["月", "区分", alt.Tooltip("数量:Q", format=",")]))
 labels = bars.mark_text(dy=-6, fontSize=11, color="#8b93a7").encode(text=alt.Text("数量:Q", format=",.0f"))
@@ -50,4 +50,4 @@ st.dataframe(df, hide_index=True, width="stretch",
                             "入庫金額": st.column_config.NumberColumn(format="yen"),
                             "出庫金額": st.column_config.NumberColumn(format="yen")})
 st.download_button("この集計を CSV で保存", csvio.to_csv_bytes(df), file_name=f"月別集計_{date.today():%Y%m%d}.csv",
-                   mime="text/csv", icon=":material/download:")
+                   mime="text/csv")

@@ -6,6 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "app"))  # 画面の部品（common）をテストから読めるように
 
 from inventory import service  # noqa: E402
 from inventory.db import init_db, make_engine, make_session_factory, session_scope  # noqa: E402
